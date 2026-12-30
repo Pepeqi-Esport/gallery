@@ -13,6 +13,7 @@ extension ExtraExplorerActionView on ExplorerAction {
       .stats => l10n.menuActionStats,
       .settings => l10n.drawerSettingsButton,
       .about => l10n.drawerAboutButton,
+      .checkUpdate => l10n.checkUpdateAction,
       .debug => 'Debug',
     };
   }
@@ -27,6 +28,7 @@ extension ExtraExplorerActionView on ExplorerAction {
       .stats => AIcons.stats,
       .settings => AIcons.settings,
       .about => AIcons.info,
+      .checkUpdate => AIcons.checkUpdate,
       .debug => AIcons.debug,
     };
   }

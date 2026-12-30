@@ -13,6 +13,11 @@ import 'package:gallery/views/components/common/fx/rotator.dart';
 import 'package:gallery/views/components/common/fx/transitions.dart';
 import 'package:gallery/views/components/common/identity/highlight_title.dart';
 import 'package:gallery/views/components/common/tile_extent_controller.dart';
+import 'package:gallery/views/components/navigation/nav_item.dart';
+import 'package:gallery/views/pages/collection/collection_page.dart';
+import 'package:gallery/views/pages/filter_grids/albums_page.dart';
+import 'package:gallery/app/models/filters/mime.dart';
+import 'package:collection/collection.dart';
 import 'package:model/model.dart';
 import 'package:utils/utils.dart';
 import 'package:material_ui/material_ui.dart';
@@ -42,6 +47,18 @@ class _ChangeLayoutDialogState<G> extends State<ChangeLayoutDialog<G>> with Sing
   late G _selectedSection;
   late bool _reverseSort;
   late int _columnMin, _columnMax;
+
+  // bottom navigation menu items that can be checked, in display order:
+  // all collections, pictures only, videos only, albums
+  static final List<GalleryNavItem> _menuNavItems = [
+    const GalleryNavItem(route: CollectionPage.routeName),
+    GalleryNavItem(route: CollectionPage.routeName, filters: {MimeFilter.image}),
+    GalleryNavItem(route: CollectionPage.routeName, filters: {MimeFilter.video}),
+    const GalleryNavItem(route: AlbumListPage.routeName),
+  ];
+  late Set<GalleryNavItem> _checkedNavItems;
+  late final Set<GalleryNavItem> _initialCheckedNavItems;
+
   final AChangeNotifier _sortReversedNotifier = AChangeNotifier();
   late final ValueNotifier<int> _columnCountNotifier = ValueNotifier(tileExtentController.columnCount);
 
@@ -68,6 +85,10 @@ class _ChangeLayoutDialogState<G> extends State<ChangeLayoutDialog<G>> with Sing
     final columnRange = extentController.effectiveColumnRange;
     _columnMin = columnRange.$1;
     _columnMax = columnRange.$2;
+
+    final currentNavItems = settings.bottomNavigationActions;
+    _initialCheckedNavItems = _menuNavItems.where(currentNavItems.contains).toSet();
+    _checkedNavItems = {..._initialCheckedNavItems};
   }
 
   @override
@@ -122,6 +143,7 @@ class _ChangeLayoutDialogState<G> extends State<ChangeLayoutDialog<G>> with Sing
           value: _selectedSection,
           onChanged: (v) => _selectedSection = v as G,
         ),
+        _buildMenuSection(context),
         if (settings.showPinchGestureAlternatives)
           AnimatedSwitcher(
             duration: context.select<DurationsData, Duration>((v) => v.formTransition),
@@ -137,12 +159,105 @@ class _ChangeLayoutDialogState<G> extends State<ChangeLayoutDialog<G>> with Sing
           key: const Key('button-apply'),
           onPressed: () {
             tileExtentController.setUserPreferredColumnCount(_columnCountNotifier.value);
+            _saveBottomNavigation();
             Navigator.maybeOf(context)?.pop<(TileLayout, SortFactor, G, bool)>((_selectedLayout, _selectedSort, _selectedSection, _reverseSort));
           },
           child: Text(l10n.applyButtonLabel),
         ),
       ],
     );
+  }
+
+  // checklist of the pages shown in the bottom navigation bar
+  Widget _buildMenuSection(BuildContext context) {
+    final l10n = context.l10n;
+
+    final List<Shadow>? shadows;
+    if (Theme.of(context).isDark) {
+      shadows = AStyles.embossShadows;
+    } else {
+      shadows = null;
+    }
+
+    final checkboxes = <Widget>[];
+    for (final navItem in _menuNavItems) {
+      final isChecked = _checkedNavItems.contains(navItem);
+
+      // at least one menu must stay checked,
+      // so the last checked one cannot be unchecked
+      ValueChanged<bool?>? onChanged = (v) => _onNavItemChanged(navItem, v ?? false);
+      if (isChecked && _checkedNavItems.length == 1) {
+        onChanged = null;
+      }
+
+      checkboxes.add(
+        CheckboxListTile(
+          dense: true,
+          controlAffinity: ListTileControlAffinity.leading,
+          contentPadding: const EdgeInsetsDirectional.only(start: 36, end: 16),
+          title: Text(navItem.getText(context)),
+          value: isChecked,
+          onChanged: onChanged,
+        ),
+      );
+    }
+
+    return Column(
+      children: [
+        const ThinDivider(),
+        Padding(
+          padding: const EdgeInsets.only(top: 8, left: 16, right: 16),
+          child: FontSizeIconTheme(
+            child: Row(
+              children: [
+                Icon(AIcons.bottomNavigation, shadows: shadows),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: HighlightTitle(
+                    title: l10n.viewDialogMenuSectionTitle,
+                    locale: context.knownLocale,
+                    showHighlight: false,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        ...checkboxes,
+      ],
+    );
+  }
+
+  void _onNavItemChanged(GalleryNavItem navItem, bool isChecked) {
+    setState(() {
+      if (isChecked) {
+        _checkedNavItems.add(navItem);
+      } else {
+        _checkedNavItems.remove(navItem);
+      }
+    });
+  }
+
+  // - 2 or more checked: show the bottom navigation bar with the checked items
+  // - only 1 checked: keep a single item, so the bottom navigation bar is hidden
+  //   (it is only shown when there are at least 2 items)
+  void _saveBottomNavigation() {
+    final hasChanged = !const SetEquality().equals(_checkedNavItems, _initialCheckedNavItems);
+    if (!hasChanged) return;
+    if (_checkedNavItems.isEmpty) return;
+
+    // checked items in display order
+    final checkedItems = _menuNavItems.where(_checkedNavItems.contains).toList();
+
+    final List<GalleryNavItem> newItems;
+    if (checkedItems.length == 1) {
+      newItems = checkedItems;
+    } else {
+      // keep the other items added from the settings, after the checked ones
+      final otherItems = settings.bottomNavigationActions.where((item) => !_menuNavItems.contains(item));
+      newItems = [...checkedItems, ...otherItems];
+    }
+    settings.bottomNavigationActions = newItems;
   }
 
   Widget _buildSortOrderToggle(BuildContext context) {

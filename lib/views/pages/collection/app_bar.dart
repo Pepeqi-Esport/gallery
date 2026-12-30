@@ -816,6 +816,7 @@ class _CollectionAppBarState extends State<CollectionAppBar> with RouteAware, Si
         context.read<Selection<GalleryEntry>>().clearSelection();
       case .settings:
       case .about:
+      case .checkUpdate:
       case .debug:
       // browsing
       case .searchCollection:

@@ -36,6 +36,7 @@ import 'package:gallery/app/services/media/media_edit_service.dart';
 import 'package:gallery/config/theme/durations.dart';
 import 'package:gallery/app/utils/mime_utils.dart';
 import 'package:gallery/views/pages/about/about_page.dart';
+import 'package:gallery/views/components/dialogs/app_update_dialog.dart';
 import 'package:gallery/views/pages/collection/collection_page.dart';
 import 'package:gallery/views/pages/debug/app_debug_page.dart';
 import 'package:gallery/views/components/common/action_mixins/entry_editor.dart';
@@ -94,6 +95,7 @@ class EntrySetActionDelegate with FeedbackMixin, PermissionAwareMixin, SizeAware
         return isSelecting && selectedItemCount == itemCount;
       case .settings:
       case .about:
+      case .checkUpdate:
         return !isSelecting && !useTvLayout;
       case .debug:
         return !isSelecting && !useTvLayout && !kReleaseMode;
@@ -172,6 +174,7 @@ class EntrySetActionDelegate with FeedbackMixin, PermissionAwareMixin, SizeAware
         return hasSelection;
       case .settings:
       case .about:
+      case .checkUpdate:
       case .debug:
       case .searchCollection:
       case .toggleLayoutBar:
@@ -230,6 +233,8 @@ class EntrySetActionDelegate with FeedbackMixin, PermissionAwareMixin, SizeAware
         _goToSettings(context);
       case .about:
         _goToAbout(context);
+      case .checkUpdate:
+        checkForAppUpdate(context);
       case .debug:
         _goToDebug(context);
       // browsing

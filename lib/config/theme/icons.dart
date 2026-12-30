@@ -97,6 +97,7 @@ class AIcons {
 
   // view
   static const layout = Symbols.grid_view;
+  static const bottomNavigation = Symbols.bottom_navigation;
   static const layoutMosaic = Symbols.view_comfy;
   static const layoutGrid = Symbols.view_compact;
   static const layoutList = Symbols.view_list;
@@ -138,6 +139,7 @@ class AIcons {
   static const group = Symbols.stack_group;
   static const hide = Symbols.visibility_off;
   static const info = Symbols.info;
+  static const checkUpdate = Symbols.system_update;
   static const layers = Symbols.layers;
   static const map = Symbols.map;
   static const more = Symbols.more_horiz;

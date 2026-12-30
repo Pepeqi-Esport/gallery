@@ -6,6 +6,7 @@ enum EntrySetAction {
   selectNone,
   settings,
   about,
+  checkUpdate,
   debug,
   // browsing
   searchCollection,
@@ -51,6 +52,7 @@ class EntrySetActions {
     .selectAll,
     .selectNone,
     .settings,
+    .checkUpdate,
     .debug,
   ];
 

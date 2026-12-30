@@ -145,6 +145,7 @@ class _ExplorerAppBarState extends State<ExplorerAppBar> with WidgetsBindingObse
             null,
             ExplorerAction.stats,
             ExplorerAction.settings,
+            ExplorerAction.checkUpdate,
             if (!kReleaseMode) ExplorerAction.debug,
           ].map<PopupMenuEntry<ExplorerAction>>((v) {
             if (v == null) return const PopupMenuDivider();

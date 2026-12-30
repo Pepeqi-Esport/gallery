@@ -6,6 +6,7 @@ enum ChipSetAction {
   selectNone,
   settings,
   about,
+  checkUpdate,
   debug,
   // browsing
   search,
@@ -39,6 +40,7 @@ class ChipSetActions {
     .selectAll,
     .selectNone,
     .settings,
+    .checkUpdate,
     .debug,
   ];
 

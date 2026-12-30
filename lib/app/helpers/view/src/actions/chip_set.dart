@@ -14,6 +14,7 @@ extension ExtraChipSetActionView on ChipSetAction {
       .selectNone => l10n.menuActionSelectNone,
       .settings => l10n.drawerSettingsButton,
       .about => l10n.drawerAboutButton,
+      .checkUpdate => l10n.checkUpdateAction,
       .debug => 'Debug',
       // browsing
       .search => MaterialLocalizations.of(context).searchFieldLabel,
@@ -55,6 +56,7 @@ extension ExtraChipSetActionView on ChipSetAction {
       .selectNone => AIcons.unselected,
       .settings => AIcons.settings,
       .about => AIcons.info,
+      .checkUpdate => AIcons.checkUpdate,
       .debug => AIcons.debug,
       // browsing
       .search => AIcons.search,

@@ -226,6 +226,7 @@
   "viewDialogSortSectionTitle": "Sortir",
   "viewDialogGroupSectionTitle": "Bagian",
   "viewDialogLayoutSectionTitle": "Tata letak",
+  "viewDialogMenuSectionTitle": "Menu",
   "viewDialogReverseSortOrder": "Urutan pengurutan terbalik",
   "tileLayoutGrid": "Grid",
   "tileLayoutList": "Daftar",
@@ -744,5 +745,14 @@
   "settingsPermissionMediaLocationTitle": "Lokasi media",
   "settingsPermissionMediaLocationSubtitle": "Baca metadata lokasi GPS dari file media",
   "settingsPermissionNotificationsTitle": "Notifikasi",
-  "settingsPermissionNotificationsSubtitle": "Tampilkan notifikasi progres dan proses latar belakang"
+  "settingsPermissionNotificationsSubtitle": "Tampilkan notifikasi progres dan proses latar belakang",
+  "checkUpdateAction": "Periksa pembaruan",
+  "checkUpdateChecking": "Memeriksa pembaruan…",
+  "checkUpdateLatest": "Anda sudah menggunakan versi terbaru ({version})",
+  "checkUpdateFailed": "Gagal memeriksa pembaruan. Periksa koneksi Anda lalu coba lagi.",
+  "checkUpdateAvailableTitle": "Pembaruan tersedia",
+  "checkUpdateAvailableMessage": "Versi {latest} tersedia. Anda menggunakan versi {current}.",
+  "checkUpdateNoLink": "Tautan unduhan untuk versi ini belum tersedia.",
+  "checkUpdateDownloadButton": "Unduh",
+  "checkUpdateLaterButton": "Nanti"
 }

@@ -15,6 +15,7 @@ import 'package:gallery/config/theme/colors.dart';
 import 'package:gallery/config/theme/durations.dart';
 import 'package:gallery/app/helpers/view/view.dart';
 import 'package:gallery/views/pages/about/about_page.dart';
+import 'package:gallery/views/components/dialogs/app_update_dialog.dart';
 import 'package:gallery/views/pages/collection/collection_page.dart';
 import 'package:gallery/views/components/common/action_mixins/feedback.dart';
 import 'package:gallery/views/pages/debug/app_debug_page.dart';
@@ -95,6 +96,7 @@ abstract class ChipSetActionDelegate<T extends CollectionFilter> with FeedbackMi
         return isSelecting && selectedItemCount == itemCount;
       case .settings:
       case .about:
+      case .checkUpdate:
         return !isSelecting && !useTvLayout;
       case .debug:
         return !isSelecting && !useTvLayout && !kReleaseMode;
@@ -155,6 +157,7 @@ abstract class ChipSetActionDelegate<T extends CollectionFilter> with FeedbackMi
       case .selectNone:
       case .settings:
       case .about:
+      case .checkUpdate:
       case .debug:
       // browsing
       case .search:
@@ -203,6 +206,8 @@ abstract class ChipSetActionDelegate<T extends CollectionFilter> with FeedbackMi
         _goToSettings(context);
       case .about:
         _goToAbout(context);
+      case .checkUpdate:
+        checkForAppUpdate(context);
       case .debug:
         _goToDebug(context);
       // browsing

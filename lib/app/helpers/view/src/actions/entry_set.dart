@@ -14,6 +14,7 @@ extension ExtraEntrySetActionView on EntrySetAction {
       .selectNone => l10n.menuActionSelectNone,
       .settings => l10n.drawerSettingsButton,
       .about => l10n.drawerAboutButton,
+      .checkUpdate => l10n.checkUpdateAction,
       .debug => 'Debug',
       // browsing
       .searchCollection => MaterialLocalizations.of(context).searchFieldLabel,
@@ -71,6 +72,7 @@ extension ExtraEntrySetActionView on EntrySetAction {
       .selectNone => AIcons.unselected,
       .settings => AIcons.settings,
       .about => AIcons.info,
+      .checkUpdate => AIcons.checkUpdate,
       .debug => AIcons.debug,
       // browsing
       .searchCollection => AIcons.search,

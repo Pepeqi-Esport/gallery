@@ -451,6 +451,7 @@ class AppLocalizations {
   String get viewDialogSortSectionTitle => _raw('viewDialogSortSectionTitle');
   String get viewDialogGroupSectionTitle => _raw('viewDialogGroupSectionTitle');
   String get viewDialogLayoutSectionTitle => _raw('viewDialogLayoutSectionTitle');
+  String get viewDialogMenuSectionTitle => _raw('viewDialogMenuSectionTitle');
   String get viewDialogReverseSortOrder => _raw('viewDialogReverseSortOrder');
   String get tileLayoutMosaic => _raw('tileLayoutMosaic');
   String get tileLayoutGrid => _raw('tileLayoutGrid');
@@ -870,6 +871,15 @@ class AppLocalizations {
   String get settingsPermissionMediaLocationSubtitle => _raw('settingsPermissionMediaLocationSubtitle');
   String get settingsPermissionNotificationsTitle => _raw('settingsPermissionNotificationsTitle');
   String get settingsPermissionNotificationsSubtitle => _raw('settingsPermissionNotificationsSubtitle');
+  String get checkUpdateAction => _raw('checkUpdateAction');
+  String get checkUpdateChecking => _raw('checkUpdateChecking');
+  String checkUpdateLatest(String version) => _format('checkUpdateLatest', {'version': version});
+  String get checkUpdateFailed => _raw('checkUpdateFailed');
+  String get checkUpdateAvailableTitle => _raw('checkUpdateAvailableTitle');
+  String checkUpdateAvailableMessage(String latest, String current) => _format('checkUpdateAvailableMessage', {'latest': latest, 'current': current});
+  String get checkUpdateNoLink => _raw('checkUpdateNoLink');
+  String get checkUpdateDownloadButton => _raw('checkUpdateDownloadButton');
+  String get checkUpdateLaterButton => _raw('checkUpdateLaterButton');
 }
 
 class AppLocalizationsEn extends AppLocalizations {

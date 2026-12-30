@@ -13,6 +13,7 @@ import 'package:gallery/views/components/dialogs/app_dialog.dart';
 import 'package:gallery/views/pages/explorer/page.dart';
 import 'package:gallery/views/pages/filter_grids/common/action_delegates/chip.dart';
 import 'package:gallery/views/pages/about/about_page.dart';
+import 'package:gallery/views/components/dialogs/app_update_dialog.dart';
 import 'package:gallery/views/pages/debug/app_debug_page.dart';
 import 'package:gallery/views/pages/settings/settings_page.dart';
 import 'package:gallery/views/pages/stats/stats_page.dart';
@@ -40,6 +41,7 @@ class ExplorerActionDelegate({
         return isMain;
       case .settings:
       case .about:
+      case .checkUpdate:
         return true;
       case .debug:
         return !kReleaseMode;
@@ -54,6 +56,7 @@ class ExplorerActionDelegate({
       case .stats:
       case .settings:
       case .about:
+      case .checkUpdate:
       case .debug:
         return true;
     }
@@ -74,6 +77,8 @@ class ExplorerActionDelegate({
         _goToSettings(context);
       case .about:
         _goToAbout(context);
+      case .checkUpdate:
+        checkForAppUpdate(context);
       case .debug:
         _goToDebug(context);
     }

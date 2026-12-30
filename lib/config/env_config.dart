@@ -43,4 +43,13 @@ class EnvConfig {
   }
 
   static String get githubRepoUrl => _get('GITHUB_REPO_URL', _defaultGithubRepoUrl);
+
+  // Firebase (used by Remote Config to check for app updates)
+  static String get firebaseProjectId => _get('FIREBASE_PROJECT_ID', '');
+
+  static String get firebaseProjectNumber => _get('FIREBASE_PROJECT_NUMBER', '');
+
+  static String get firebaseAppId => _get('FIREBASE_APP_ID', '');
+
+  static String get firebaseApiKey => _get('FIREBASE_APP_KEY', '');
 }

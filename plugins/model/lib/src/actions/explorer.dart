@@ -5,5 +5,6 @@ enum ExplorerAction {
   stats,
   settings,
   about,
+  checkUpdate,
   debug,
 }
